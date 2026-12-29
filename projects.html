@@ -132,7 +132,7 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="eyebrow">PROJECTS</span></p>
 <section id="statistics-in-practice" class="level1">
 <h1>Statistics in practice</h1>
-<p>Six questions I’ve worked on in R. You can try the network model, compare cookie recipes, or open the technical notes in any study to see how I checked the results.</p>
+<p>Explore six studies in R, try the <a href="#bicycle-sales">bicycle sales dashboard</a> from my Excel project, or see the <a href="#other-work">job board</a> I helped build. Each R study includes the code and a closer look at how I checked the results.</p>
 </section>
 </div>
 <div class="section-wrap">
@@ -186,8 +186,105 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </div>
 </div>
-<section id="more-from-mathematics" class="level2 more-projects">
-<h2 data-anchor-id="more-from-mathematics">More from mathematics</h2>
+<div class="sales-study">
+<p><span class="eyebrow">BUSINESS INTELLIGENCE · EXCEL</span></p>
+<section id="bicycle-sales" class="level2">
+<h2 data-anchor-id="bicycle-sales">Why did unit sales fall 20% while revenue fell only 4%?</h2>
+<div class="sales-layout">
+<div>
+<p>In the KPIM Biking case study, the sales manager wanted a report the team could refresh as new sales came in. I built an Excel dashboard from <strong>30,000 line items</strong> using PivotTables, PivotCharts, and slicers for date, customer type, and territory.</p>
+<p>I recreated one comparison from the workbook here. It covers <strong>two individual days</strong> in 2014, April 13 and May 13. Customers bought 39 fewer items on May 13. Sales fell by 33 accessories, four pieces of clothing, and just two bikes.</p>
+<p>The mix matters. On May 13, bikes accounted for less than a quarter of units sold but more than 95% of revenue. Switch between bikes and accessories to see how much each item contributed on average.</p>
+</div>
+<div class="model-demo sales-demo" id="sales-demo">
+  <div class="sales-filter" hidden="">
+    <label for="sales-category">Product category</label>
+    <select id="sales-category">
+      <option value="all">All products</option>
+      <option value="bikes">Bikes</option>
+      <option value="accessories">Accessories</option>
+      <option value="clothing">Clothing</option>
+    </select>
+  </div>
+  
+<table class="caption-top table" aria-label="Daily sales comparison for April 13 and May 13, 2014">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">2014</th>
+<th data-quarto-table-cell-role="th" scope="col">Apr 13</th>
+<th data-quarto-table-cell-role="th" scope="col">May 13</th>
+<th data-quarto-table-cell-role="th" scope="col">Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Units</th>
+<td>193</td>
+<td>154</td>
+<td>−20.2%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Revenue</th>
+<td>$60,012</td>
+<td>$57,722</td>
+<td>−3.8%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Per unit</th>
+<td>$310.94</td>
+<td>$374.82</td>
+<td>+20.5%</td>
+</tr>
+</tbody>
+</table>
+
+  <output for="sales-category">Average revenue per unit rose by $63.87.</output>
+  <p>Changes use unrounded figures. Revenue per unit is total revenue divided by units sold.</p>
+</div>
+<script>
+(() => {
+  const panel = document.getElementById('sales-demo');
+  const select = panel.querySelector('select');
+  // For each day, retain only the category totals in units and cents.
+  const byProduct = {
+    bikes: [[38,5602362],[36,5508158]],
+    accessories: [[121,256804],[88,152903]],
+    clothing: [[34,142068],[30,111125]]
+  };
+  const usd = digits => new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits
+  });
+  const dollars = usd(0), cents = usd(2);
+  function update() {
+    const series = select.value === 'all' ? Object.values(byProduct) : [byProduct[select.value]];
+    const [apr, may] = [0,1].map(day => {
+      const units = series.reduce((n, product) => n + product[day][0], 0);
+      const revenue = series.reduce((n, product) => n + product[day][1], 0) / 100;
+      return [units, revenue, revenue / units];
+    });
+    const format = [String, dollars.format, cents.format];
+    panel.querySelectorAll('tbody tr').forEach((row,i) => {
+      const change = 100 * (may[i] / apr[i] - 1);
+      const cells = row.querySelectorAll('td');
+      cells[0].textContent = format[i](apr[i]);
+      cells[1].textContent = format[i](may[i]);
+      cells[2].textContent = (change < 0 ? '−' : '+') + Math.abs(change).toFixed(1) + '%';
+    });
+    const delta = may[2] - apr[2];
+    panel.querySelector('output').textContent = 'Average revenue per unit ' +
+      (delta > 0 ? 'rose' : 'fell') + ' by ' + cents.format(Math.abs(delta)) + '.';
+  }
+  select.addEventListener('change',update);
+  panel.querySelector('.sales-filter').hidden = false;
+  update();
+})();
+</script>
+</div>
+</section>
+</div>
+<section id="other-work" class="level2 more-projects">
+<h2 data-anchor-id="other-work">Software and mathematics</h2>
+<p><strong>A job board for employers and applicants.</strong> I worked on a Ruby on Rails project that lets employers post openings and job seekers submit applications. We used HTML and JavaScript for the interface. <a href="https://github.com/aoyama11/Job-Board">View the team’s code on GitHub</a>.</p>
 <p><strong>Route choice and traffic.</strong> In a calculus project with Long Tran, I used Lagrange multipliers to find the route split that minimized average travel time on a three-route network. In our example, the best coordinated split averaged 51.69 time units per trip. When each driver chose a fastest route for themselves at equilibrium, the average was 52.</p>
 <p>My research at Kenyon also included <a href="./research.html#number-theory">a continued-fraction algorithm for Pell’s equation</a> and <a href="./research.html#coding-theory">computational searches for error-correcting codes</a>.</p>
 </section>

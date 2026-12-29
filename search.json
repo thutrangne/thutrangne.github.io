@@ -18,7 +18,7 @@
     "href": "research.html#coding-theory",
     "title": "From error correction to networks",
     "section": "Computational coding theory",
-    "text": "Computational coding theory\nKenyon College · 2024 · With Prof. Nuh Aydin\nAn error-correcting code uses extra information to make a message more resilient to errors. One challenge is figuring out whether a candidate code improves on what is already known for the same length and amount of information.\nI ran randomized searches in Magma on a high-performance computing cluster and used Python to check the results against published benchmarks. I constructed at least 90 quantum codes and wrote a Python tool to collect metadata for at least 100,000 codes in a shared database. That made it easier for our group to compare candidates across code families.\nI also worked with collaborators at Université Moulay Ismail on the algebraic properties of polycyclic codes. The three papers below grew out of my coding theory work at Kenyon."
+    "text": "Computational coding theory\nKenyon College · 2024 · With Prof. Nuh Aydin\nAn error-correcting code uses extra information to make a message more resilient to errors. One challenge is figuring out whether a candidate code improves on what is already known for the same length and amount of information.\nA $4,000 summer research grant from Kenyon supported my work with Prof. Nuh Aydin. I ran randomized searches in Magma on a Linux computing cluster and used Python to check the results against published benchmarks. I constructed at least 90 quantum codes and wrote a Python tool to collect metadata for at least 100,000 codes in a shared database. That made it easier for our group to compare candidates across code families.\nI also worked with collaborators at Université Moulay Ismail on the algebraic properties of polycyclic codes. The three papers below grew out of my coding theory work at Kenyon."
   },
   {
     "objectID": "research.html#number-theory",
@@ -144,14 +144,14 @@
     "href": "index.html",
     "title": "Hi, I’m Trang.",
     "section": "",
-    "text": "STATISTICS PH.D. STUDENT · FLORIDA STATE UNIVERSITY\n\n\nI’m a first-year Ph.D. student working with Dr. Jonathan Stewart on statistical network analysis. I’m curious about what we can learn when one person’s outcome depends on the people around them.\nBefore FSU, I studied mathematics and statistics at Kenyon College, searched for error-correcting codes, and spent a summer analyzing payments at Bank of America.\n\nI’m looking for a Summer 2027 internship in statistical research, data science, or quantitative research.\n\n\nExplore my projects Download CV ↓\n\n\nGoogle Scholar · GitHub · LinkedIn · Email\n\n\n\n\n\n\nTrang Nguyen · Tallahassee, Florida"
+    "text": "STATISTICS PH.D. STUDENT · FLORIDA STATE UNIVERSITY\n\n\nI’m a first-year Ph.D. student working with Dr. Jonathan Stewart on statistical network analysis. I’m curious about what we can learn when one person’s outcome depends on the people around them.\nI studied mathematics and statistics at Kenyon College. My first internship took me to FPT Software in Hanoi, where I turned client requests into SQL tests. Two summers later, I was analyzing payments at Bank of America in Charlotte.\n\nI’m looking for a Summer 2027 internship in statistical research, data science, or quantitative research.\n\n\nExplore my projects Download CV ↓\n\n\nGoogle Scholar · GitHub · LinkedIn · Email\n\n\n\n\n\n\nTrang Nguyen · Tallahassee, Florida"
   },
   {
     "objectID": "index.html#selected-work",
     "href": "index.html#selected-work",
     "title": "Hi, I’m Trang.",
     "section": "Selected work",
-    "text": "Selected work\nAll six projects and R scripts →"
+    "text": "Selected work\nAll projects and R scripts →"
   },
   {
     "objectID": "index.html#beyond-statistics",
@@ -179,7 +179,7 @@
     "href": "cv.html#applied-data-science-experience",
     "title": "Trang Nguyen",
     "section": "Applied data science experience",
-    "text": "Applied data science experience\nBank of America · Analyst intern · Summer 2025\nI worked on the CashPro Data Innovation team in Charlotte. Across 10+ projects I used Python and Oracle SQL to analyze payments, built Tableau dashboards, and checked trends with business partners. My review of 5,000+ client chats and analysis of ACH transaction risk informed 11 product recommendations.\nKenyon College · Data analyst associate · 2024–2025\nI queried course evaluations in SQL, used regression and hypothesis testing in R, and shared the results with faculty planning changes to their courses.\nExperience, teaching and tutoring →"
+    "text": "Applied data science experience\nBank of America · Analyst intern · Summer 2025\nI worked on the CashPro Data Innovation team in Charlotte. Across 10+ projects I used Python and Oracle SQL to analyze payments, built Tableau dashboards, and checked trends with business partners. My review of 5,000+ client chats and analysis of ACH transaction risk informed 11 product recommendations.\nKenyon College · Data analyst associate · 2024–2025\nI analyzed course evaluations with SQL and R and built Excel reports with Power Pivot and slicers so staff could compare student attendance, engagement, and performance.\nFPT Software · Business/data analyst intern · May–August 2023 · Hanoi, Vietnam\nOn the Digital Transformation team, I led weekly demos, interviewed three clients, and turned their requirements into data specifications and SQL test cases. I also worked with project managers to revise the user manual.\nFull experience and campus leadership →"
   },
   {
     "objectID": "cv.html#research-and-publications",
@@ -193,21 +193,28 @@
     "href": "cv.html#selected-modeling-projects",
     "title": "Trang Nguyen",
     "section": "Selected modeling projects",
-    "text": "Selected modeling projects\n\nNetwork simulation · 900 simulated datasets and a comparison of two treatment measures\nHousing prices · Prediction intervals from regression and quantile random forests across 100 additional test splits\nHospital data · Regression diagnostics, Bayesian inference and sensitivity to individual observations"
+    "text": "Selected modeling projects\n\nNetwork simulation · 900 simulated datasets and a comparison of two treatment measures\nHousing prices · Prediction intervals from regression and quantile random forests across 100 additional test splits\nHospital data · Regression diagnostics, Bayesian inference and sensitivity to individual observations\nBicycle sales dashboard · Excel reporting and product mix across 30,000 sales lines"
   },
   {
     "objectID": "cv.html#methods-and-tools",
     "href": "cv.html#methods-and-tools",
     "title": "Trang Nguyen",
     "section": "Methods and tools",
-    "text": "Methods and tools\nStatistics · Network models, generalized linear models, Bayesian inference, experimental design, simulation, and statistical learning\nProgramming · R, Python, SQL, C++, Magma, MATLAB, Maple, and Stata\nAnalysis and communication · Tableau, Power BI, Excel, GitHub, LaTeX, and high-performance computing"
+    "text": "Methods and tools\nStatistics · Network models, generalized linear models, Bayesian inference, experimental design, simulation, and statistical learning\nProgramming · R, Python, SQL, C++, Magma, MATLAB, Maple, and Stata\nAnalysis and communication · Tableau, Power BI, Excel (Power Query and Power Pivot), GitHub, LaTeX, and high-performance computing\nCertifications · SQL (Advanced) from HackerRank, SQL for Data Science, and Excel Skills for Business: Essentials"
   },
   {
     "objectID": "cv.html#selected-honors",
     "href": "cv.html#selected-honors",
     "title": "Trang Nguyen",
     "section": "Selected honors",
-    "text": "Selected honors\n\nSenior Capstone Distinction, Kenyon College (2025)\nSigma Xi, The Scientific Research Honor Society (2025)\nFirst Place, Four Colleges Mathematics Contest (2024)\nPi Mu Epsilon, National Mathematics Honor Society (2024)\nSummer Mathematics Research Scholar Award, Kenyon College (2024)"
+    "text": "Selected honors\n\nSenior Capstone Distinction, Kenyon College (2025)\nSigma Xi, The Scientific Research Honor Society (2025)\nFirst Place, Four Colleges Mathematics Contest (2024)\nPi Mu Epsilon, National Mathematics Honor Society (2024)\nSummer Mathematics Research Scholar Award, Kenyon College (2024) · $4,000 research grant"
+  },
+  {
+    "objectID": "cv.html#campus-leadership",
+    "href": "cv.html#campus-leadership",
+    "title": "Trang Nguyen",
+    "section": "Campus leadership",
+    "text": "Campus leadership\nVice president of events · International Society at Kenyon\nI led a 20-person team that organized five events with more than 700 attendees in total."
   },
   {
     "objectID": "cv.html#contact",
@@ -242,14 +249,21 @@
     "href": "experience.html",
     "title": "Industry, research, and teaching",
     "section": "",
-    "text": "EXPERIENCE\n\n\nWhat does this number actually measure? I ask that question when I write a query, check a statistical model, or help a student interpret a result."
+    "text": "EXPERIENCE\n\n\nAt FPT Software, I interviewed clients before writing SQL tests. At Bank of America, I sat down with the people who would use my dashboards. Both experiences taught me to ask how someone would use a result before deciding what to measure.\nBank of America · FPT Software · Research and teaching · Leadership"
   },
   {
-    "objectID": "experience.html#bank-of-america",
-    "href": "experience.html#bank-of-america",
+    "objectID": "experience.html#analyst-intern-bank-of-america",
+    "href": "experience.html#analyst-intern-bank-of-america",
     "title": "Industry, research, and teaching",
     "section": "Analyst intern · Bank of America",
     "text": "Analyst intern · Bank of America\nCashPro Data Innovation · Global Payments Solutions\nI used Python and Oracle SQL across at least ten projects on the CashPro team. My work ranged from understanding client questions to explaining patterns in electronic payments.\n\nWhat clients kept asking\nI grouped recurring questions from 5,000+ client chat transcripts by topic. I combined those patterns with an analysis of transaction risk to develop 11 recommendations for the product team.\n\n\nBuilding a dashboard the team could use\nI met with the administration team to understand what they wanted to track. Translating their questions into SQL meant deciding how to join records across sources and checking which filters matched each business definition. I explored the results in Excel pivot tables, built views in Tableau, and refined the visuals after walking the team through an early version.\n\n\nFollowing a question about payments\nAs the dashboard work wound down, I asked for another project. I wanted to understand how the number of electronic payments and their total value could move in different directions. I broke down Automated Clearing House (ACH) payments by payment type, company type, and industry, then spoke with treasury colleagues about how clients used the service. I presented the analysis to the team and documented my work for the handoff."
+  },
+  {
+    "objectID": "experience.html#businessdata-analyst-intern-fpt-software",
+    "href": "experience.html#businessdata-analyst-intern-fpt-software",
+    "title": "Industry, research, and teaching",
+    "section": "Business/data analyst intern · FPT Software",
+    "text": "Business/data analyst intern · FPT Software\nDigital Transformation Department\nIn my first internship, I led weekly demos and interviewed three clients about what they needed the software to do. My job was to turn those conversations into specifications the developers could use.\n\nTurning a request into a test\nI wrote and reviewed SQL test cases to check whether the results matched each client’s requirements. I used joins to compare records across tables, conditional logic to test rules, and the RANK() window function to check ordering.\n\n\nMaking the tools easier to use\nI reviewed performance metrics with project managers and helped rewrite the user manual. Explaining each feature in the manual gave me a chance to put the steps and the expected results side by side.\nAt the end of the summer, my department director invited me to return for an internship with FPT’s U.S. team."
   },
   {
     "objectID": "experience.html#graduate-researcher-florida-state-university",
@@ -270,7 +284,7 @@
     "href": "experience.html#data-analyst-associate-kenyon-college",
     "title": "Industry, research, and teaching",
     "section": "Data analyst associate · Kenyon College",
-    "text": "Data analyst associate · Kenyon College\nAt the Office for Community Partnerships, I queried course evaluations in SQL and used regression and hypothesis tests in R to examine student feedback. I paired those results with charts of attendance and performance to help faculty decide where to revise course content."
+    "text": "Data analyst associate · Kenyon College\nAt the Office for Community Partnerships, I queried course evaluations in SQL and used regression and hypothesis tests in R to examine student feedback. I built Excel reports with Power Pivot and slicers so staff could compare attendance, engagement, and performance. Faculty used the findings to revise course content."
   },
   {
     "objectID": "experience.html#mathematics-research-scholar-kenyon-college",
@@ -284,14 +298,21 @@
     "href": "experience.html#lead-tutor-and-grader-kenyon-college",
     "title": "Industry, research, and teaching",
     "section": "Lead tutor and grader · Kenyon College",
-    "text": "Lead tutor and grader · Kenyon College\nAt the Math and Science Skill Center, I led weekly reviews and tutored students in Calculus I–III and introductory programming. I wrote practice problems connecting mathematical ideas to algorithms. As a grader for Calculus III and Elements of Statistics, I shared recurring misconceptions with instructors so they could revisit them in class."
+    "text": "Lead tutor and grader · Kenyon College\nAt the Math and Science Skill Center, I led weekly reviews and tutored students in Calculus I–III and introductory programming. I wrote practice problems connecting mathematical ideas to algorithms. I graded calculus work for 40 students and shared recurring misconceptions with instructors so they could revisit them in class. I also graded Elements of Statistics."
+  },
+  {
+    "objectID": "experience.html#vice-president-of-events-international-society-at-kenyon",
+    "href": "experience.html#vice-president-of-events-international-society-at-kenyon",
+    "title": "Industry, research, and teaching",
+    "section": "Vice president of events · International Society at Kenyon",
+    "text": "Vice president of events · International Society at Kenyon\nI led a team of 20 students planning five events for Kenyon’s international community, including the International Formal, International Carnival, and Multicultural Night. Together, the events drew more than 700 attendees over the academic year."
   },
   {
     "objectID": "projects.html",
     "href": "projects.html",
     "title": "Statistics in practice",
     "section": "",
-    "text": "PROJECTS\n\n\nSix questions I’ve worked on in R. You can try the network model, compare cookie recipes, or open the technical notes in any study to see how I checked the results."
+    "text": "PROJECTS\n\n\nExplore six studies in R, try the bicycle sales dashboard from my Excel project, or see the job board I helped build. Each R study includes the code and a closer look at how I checked the results."
   },
   {
     "objectID": "projects.html#when-neighbors-outcomes-are-connected",
@@ -336,11 +357,18 @@
     "text": "Does brown sugar make a cookie spread more?\nLong Tran and I baked 24 cookies. Try switching between butter and oil to see how a single average can hide two opposite results."
   },
   {
-    "objectID": "projects.html#more-from-mathematics",
-    "href": "projects.html#more-from-mathematics",
+    "objectID": "projects.html#bicycle-sales",
+    "href": "projects.html#bicycle-sales",
     "title": "Statistics in practice",
-    "section": "More from mathematics",
-    "text": "More from mathematics\nRoute choice and traffic. In a calculus project with Long Tran, I used Lagrange multipliers to find the route split that minimized average travel time on a three-route network. In our example, the best coordinated split averaged 51.69 time units per trip. When each driver chose a fastest route for themselves at equilibrium, the average was 52.\nMy research at Kenyon also included a continued-fraction algorithm for Pell’s equation and computational searches for error-correcting codes."
+    "section": "Why did unit sales fall 20% while revenue fell only 4%?",
+    "text": "Why did unit sales fall 20% while revenue fell only 4%?\n\n\nIn the KPIM Biking case study, the sales manager wanted a report the team could refresh as new sales came in. I built an Excel dashboard from 30,000 line items using PivotTables, PivotCharts, and slicers for date, customer type, and territory.\nI recreated one comparison from the workbook here. It covers two individual days in 2014, April 13 and May 13. Customers bought 39 fewer items on May 13. Sales fell by 33 accessories, four pieces of clothing, and just two bikes.\nThe mix matters. On May 13, bikes accounted for less than a quarter of units sold but more than 95% of revenue. Switch between bikes and accessories to see how much each item contributed on average.\n\n\n  \n    Product category\n    \n      All products\n      Bikes\n      Accessories\n      Clothing\n    \n  \n  \n\n\n\n2014\nApr 13\nMay 13\nChange\n\n\n\n\nUnits\n193\n154\n−20.2%\n\n\nRevenue\n$60,012\n$57,722\n−3.8%\n\n\nPer unit\n$310.94\n$374.82\n+20.5%\n\n\n\n\n  Average revenue per unit rose by $63.87.\n  Changes use unrounded figures. Revenue per unit is total revenue divided by units sold."
+  },
+  {
+    "objectID": "projects.html#other-work",
+    "href": "projects.html#other-work",
+    "title": "Statistics in practice",
+    "section": "Software and mathematics",
+    "text": "Software and mathematics\nA job board for employers and applicants. I worked on a Ruby on Rails project that lets employers post openings and job seekers submit applications. We used HTML and JavaScript for the interface. View the team’s code on GitHub.\nRoute choice and traffic. In a calculus project with Long Tran, I used Lagrange multipliers to find the route split that minimized average travel time on a three-route network. In our example, the best coordinated split averaged 51.69 time units per trip. When each driver chose a fastest route for themselves at equilibrium, the average was 52.\nMy research at Kenyon also included a continued-fraction algorithm for Pell’s equation and computational searches for error-correcting codes."
   },
   {
     "objectID": "projects/hospital.html",
