@@ -1,0 +1,436 @@
+[
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "From error correction to networks",
+    "section": "",
+    "text": "RESEARCH\n\n\nAt Kenyon, I wrote algorithms to search for patterns that help protect information from errors. At Florida State, I’m interested in the patterns that emerge when relationships depend on one another."
+  },
+  {
+    "objectID": "research.html#statistical-network-analysis",
+    "href": "research.html#statistical-network-analysis",
+    "title": "From error correction to networks",
+    "section": "Statistical network analysis",
+    "text": "Statistical network analysis\nFlorida State University · 2026–present\nIf two people have several friends in common, does that tell us something about the chance that they know each other? I like this question because the very thing we want to explain, a friendship, is related to other friendships in the data.\nI work with Dr. Jonathan Stewart on statistical network analysis, with a focus on exponential random graph models (ERGMs). I’m especially interested in how we decide whether a model captures the patterns we care about. For example, we can simulate networks from a fitted model and check how often friends of friends form triangles compared with what we observed.\nThere’s a related question I can study with a network held fixed. If people influence one another, how well can I estimate the association between their outcomes? I explored that question in a simulation with 900 model fits."
+  },
+  {
+    "objectID": "research.html#coding-theory",
+    "href": "research.html#coding-theory",
+    "title": "From error correction to networks",
+    "section": "Computational coding theory",
+    "text": "Computational coding theory\nKenyon College · 2024 · With Prof. Nuh Aydin\nAn error-correcting code uses extra information to make a message more resilient to errors. One challenge is figuring out whether a candidate code improves on what is already known for the same length and amount of information.\nI ran randomized searches in Magma on a high-performance computing cluster and used Python to check the results against published benchmarks. I constructed at least 90 quantum codes and wrote a Python tool to collect metadata for at least 100,000 codes in a shared database. That made it easier for our group to compare candidates across code families.\nI also worked with collaborators at Université Moulay Ismail on the algebraic properties of polycyclic codes. The three papers below grew out of my coding theory work at Kenyon."
+  },
+  {
+    "objectID": "research.html#number-theory",
+    "href": "research.html#number-theory",
+    "title": "From error correction to networks",
+    "section": "Computational number theory",
+    "text": "Computational number theory\nKenyon College · Senior capstone, 2025 · With Prof. Judy Holdener\nHow hard can it be to find two positive integers whose squares satisfy x² − 61y² = 1? The smallest solution is surprisingly large. It takes x = 1,766,319,049 and y = 226,153,980.\nIn my capstone, I implemented a Python algorithm for Pell’s equation that uses continued fractions to find increasingly accurate rational approximations to a square root. That gives the algorithm a short list of promising pairs to test. I compared convergence and error bounds and presented the work in a thesis, poster, and seminar talk. The project earned departmental distinction."
+  },
+  {
+    "objectID": "research.html#publications",
+    "href": "research.html#publications",
+    "title": "From error correction to networks",
+    "section": "Publications",
+    "text": "Publications\n\nACCEPTED · PREPRINT\n\nNew codes from cyclic and negacyclic codes of even length over ℤ₄\nN. Aydin, M. O. Belghith, G. G. Idowu, T. T. T. Nguyen, and L. B. Tran. Journal of Combinatorial Mathematics and Combinatorial Computing.\n\n\n\n2026 · JOURNAL ARTICLE\n\nElementary constructions of best-known quantum codes\nN. Aydin, T. T. T. Nguyen, and L. B. Tran. Involve, a Journal of Mathematics, 19(5), 779–792.\n\n\n\n2025 · JOURNAL ARTICLE\n\nOn the algebraic structure of (σ, ā)-polycyclic codes\nO. Kabbouch, E. M. Mouloua, M. Najmeddine, N. Aydin, L. B. Tran, and T. T. T. Nguyen. Journal of Applied Mathematics and Computing, 71(4), 6037–6060.\n\n\nGoogle Scholar profile →"
+  },
+  {
+    "objectID": "projects/network.html",
+    "href": "projects/network.html",
+    "title": "When neighbors’ outcomes are connected",
+    "section": "",
+    "text": "STATISTICAL COMPUTING · SIMULATION STUDY\n\n\nI set the treatment coefficient to 1.00. On my largest simulated network, treated nodes averaged 1.45 units more than untreated ones. Where did the extra 0.45 come from?"
+  },
+  {
+    "objectID": "projects/network.html#a-network-where-i-know-the-answer",
+    "href": "projects/network.html#a-network-where-i-know-the-answer",
+    "title": "When neighbors’ outcomes are connected",
+    "section": "A network where I know the answer",
+    "text": "A network where I know the answer\nImagine each person in a study has four friends. Their outcome depends on who receives treatment, but it’s also related to how their friends are doing. I wanted to see how well I could separate those relationships in data where I knew the answer.\nI generated three networks with 100, 300, and 500 nodes. Giving everyone four connections kept the number of immediate neighbors constant across sizes. I ran 300 experiments on each graph. In every experiment I assigned exactly 40% of the nodes to treatment at random and generated fresh outcomes.\n\nOne node and its four neighbors in the 100-node network. The orange highlights show connections, regardless of treatment.\nI set the conditional mean of each outcome using three terms. A node’s own treatment contributes 1.00, each treated neighbor adds 0.50, and the sum of neighboring outcomes gets a weight of 0.15.\nThat last term creates a circular calculation. My outcome depends on my neighbors’ outcomes, and theirs depend on mine. I generated all outcomes jointly from a multivariate normal distribution.\nTry switching Own treatment from treated to untreated. Leave two neighbors treated and watch the conditional mean drop from 2.30 to 1.30.\n\n  \n    Try one node\n    Change the treatment assignments while keeping the four neighboring outcomes fixed at a sum of 2.\n    \n      Own treatment\n        \n          Untreated\n          Treated\n        \n      \n      Treated neighbors\n        \n          0 of 4\n          1 of 4\n          2 of 4\n          3 of 4\n          4 of 4\n        \n      \n    \n    \n    This is the expected outcome given the neighbors’ values. It holds those values fixed, so it leaves out any feedback through the network."
+  },
+  {
+    "objectID": "projects/network.html#why-the-two-answers-differ",
+    "href": "projects/network.html#why-the-two-answers-differ",
+    "title": "When neighbors’ outcomes are connected",
+    "section": "Why the two answers differ",
+    "text": "Why the two answers differ\nWhen I revisited the simulation, I tried a simpler calculation on the same 900 datasets. For each run I subtracted the mean outcome of the untreated group from the mean outcome of the treated group. That difference is the slope from a regression on treatment alone with an intercept.\nThe calculator holds neighbors’ outcomes fixed. The group comparison lets those outcomes vary. A person’s treatment enters each friend’s equation, and the friends’ outcomes in turn enter that person’s equation. Even a randomized comparison can pick up those connections.\n\n\n\nNodes\nFitted coefficient\nObserved gap\nExpected gap\n\n\n\n\n100\n1.024\n1.405\n1.412\n\n\n300\n0.998\n1.455\n1.449\n\n\n500\n1.003\n1.453\n1.456\n\n\n\nThe fitted coefficient and observed gap are averages over 300 runs per graph. I calculated the expected gap directly from each graph and the assignment rule.\nOn the 500-node graph the model recovered the 1.00 coefficient closely. The group difference was also close to its own target of 1.456. Calling that extra 0.45 estimation error would mean I had scored the group comparison against the wrong answer.\n\n\nHow did I calculate the expected gap without simulating it?\n\nWith adjacency matrix A and assignment vector x, the joint mean is Wx, where W = (I − 0.15A)⁻¹(I + 0.50A). Each row of W shows how the assignments of every node contribute to one node’s mean.\nOn the largest graph, there are exactly 200 treatment slots. If I know a particular node is treated, 199 slots remain for the other 499 nodes. If it is untreated, all 200 remain. Each other node’s chance of treatment therefore falls by 1/499 when I condition on the focal node receiving treatment.\nFor each row, I subtracted the mean of the off-diagonal weights from the diagonal weight, then averaged across rows. Here is the direct calculation in R, with z representing A.\nw &lt;- solve(diag(n) - 0.15 * z, diag(n) + 0.50 * z)\nexpected_gap &lt;- mean(diag(w) - (rowSums(w) - diag(w)) / (n - 1))\nMy script uses an equivalent calculation based on the graph’s eigenvalues. I checked that both methods agreed within 10⁻¹⁰ on the 100-node graph. On the 500-node graph the Monte Carlo standard error for the simulated mean gap was 0.0085. The difference from its exact target was about 0.003."
+  },
+  {
+    "objectID": "projects/network.html#how-well-did-the-model-recover-all-three-coefficients",
+    "href": "projects/network.html#how-well-did-the-model-recover-all-three-coefficients",
+    "title": "When neighbors’ outcomes are connected",
+    "section": "How well did the model recover all three coefficients?",
+    "text": "How well did the model recover all three coefficients?\nI fitted the model by maximum pseudolikelihood, combining the conditional distribution for each node. I wanted to know how far a single estimate might miss, since averaging estimates can hide large errors in opposite directions. I squared the error in each run, averaged those squares, and took the square root. For the own-treatment coefficient, this measure fell by 56%, from 0.230 to 0.101.\n\n\n\nCoefficient\n100 nodes\n300 nodes\n500 nodes\n\n\n\n\nOwn treatment\n0.230\n0.129\n0.101\n\n\nTreated neighbors\n0.139\n0.083\n0.061\n\n\nOutcome dependence\n0.022\n0.014\n0.010\n\n\n\nRoot mean squared error by network size. Smaller values indicate estimates closer to the known coefficient.\n\n\n\nWhy could I use least squares for a network model?\n\nI specified a conditional normal distribution with variance one for each node. Maximizing the product of those conditional densities amounts to minimizing the sum of squared conditional residuals. My design matrix had three columns, one for own treatment, one for the count of treated neighbors, and one for the sum of neighboring outcomes. I left out the intercept because the simulation fixed it at zero.\nOne extra check matters here. For the joint distribution to exist, the precision matrix I − δA must be positive definite. With four links per node, the largest eigenvalue of A is 4, giving an upper bound of 0.25 for δ. The most negative eigenvalue determines its lower bound.\nI checked every fit against these limits. All 900 fell inside them. I measured variation across runs because neighboring observations share information and the usual independent-error standard errors would be inappropriate."
+  },
+  {
+    "objectID": "projects/network.html#what-id-change-in-the-next-run",
+    "href": "projects/network.html#what-id-change-in-the-next-run",
+    "title": "When neighbors’ outcomes are connected",
+    "section": "What I’d change in the next run",
+    "text": "What I’d change in the next run\nI held one graph fixed at each size and varied the assignments and outcomes. The estimates became more precise on these three graphs, but size and graph structure changed together. I’d next sample many graphs at each size, then introduce nodes with unusually many connections to see how sensitive the results are."
+  },
+  {
+    "objectID": "projects/housing.html",
+    "href": "projects/housing.html",
+    "title": "How uncertain are housing price predictions?",
+    "section": "",
+    "text": "GRADUATE REGRESSION · GROUP PROJECT · 2026\n\n\nOur regression intervals covered every price in the test set, but eight extended below zero. Could I give someone a narrower price range and still cover 95% of sales?"
+  },
+  {
+    "objectID": "projects/housing.html#two-models-the-same-50-sales",
+    "href": "projects/housing.html#two-models-the-same-50-sales",
+    "title": "How uncertain are housing price predictions?",
+    "section": "Two models, the same 50 sales",
+    "text": "Two models, the same 50 sales\nOur group studied 414 home sales in Sindian, Taiwan, in 2012–2013. We set aside 50 sales at random and trained both models on the remaining 364. I led the comparison of 95% prediction intervals for the price per ping, a unit of area of about 3.3 m².\n\n\n34.4%\nReduction in mean interval width with the forest\n\n\n48/50\nSales inside forest intervals\n\n\n50/50\nSales inside regression intervals\n\n\n\nEach vertical line shows a range for one sale. The forest gave a narrower range for 44 of the 50 homes. Average width fell from 36.46 to 23.91 in the dataset’s units of NT$10,000 per ping.\nThe two misses went in opposite directions. The lowest price was NT$112,000 per ping, below the forest’s lower limit of NT$122,000. Another sale came in NT$6,000 per ping above its upper limit."
+  },
+  {
+    "objectID": "projects/housing.html#why-the-ranges-look-different",
+    "href": "projects/housing.html#why-the-ranges-look-different",
+    "title": "How uncertain are housing price predictions?",
+    "section": "Why the ranges look different",
+    "text": "Why the ranges look different\nThe linear regression estimates a mean price for each home, then allows for variation around that mean. Its model assumes the same residual variance across homes. That helps explain why the lines on the left are so similar in length.\nThe quantile random forest uses 500 trees to estimate the 2.5th and 97.5th percentiles of price for each home. Its ranges can stretch considerably for homes where the model sees more variation in comparable sales.\n\n\nWhich variables did I keep, and how did I test that choice?\n\nI used the Bayesian information criterion (BIC) to compare regression models with different subsets of six predictors. The selected model kept sale date, home age, distance to the nearest metro station, nearby convenience store count and latitude. The forest used all six, including longitude.\nIn five-fold cross-validation on the 364 training sales, I repeated the entire selection step within each fold. That way the validation prices could never influence the choice of predictors. The selected models averaged 9.10 in root mean squared error (RMSE), close to the full model’s 9.12.\nOn the original 50 test sales, the selected regression achieved R² of 0.728 and mean absolute error of about NT$48,400 per ping. The dashed line below marks a perfect prediction.\n\nThe regression intervals assume a linear mean and independent, approximately normal errors with constant variance. They treat the selected predictors as fixed, so they leave out the uncertainty introduced by choosing the model."
+  },
+  {
+    "objectID": "projects/housing.html#would-another-50-sales-tell-the-same-story",
+    "href": "projects/housing.html#would-another-50-sales-tell-the-same-story",
+    "title": "How uncertain are housing price predictions?",
+    "section": "Would another 50 sales tell the same story?",
+    "text": "Would another 50 sales tell the same story?\nThe regression’s test RMSE of 5.96 was much lower than its cross-validation average of 9.10. That gap made me wonder whether our 50 homes had been unusually easy to predict.\nFor this portfolio, I revisited the project with 100 additional random splits. Each time I held out 50 sales, selected the regression predictors again, and trained a fresh forest. Both models faced exactly the same homes on each split.\n\n\n\nAverage across the 100 splits\nRegression\nForest\n\n\n\n\nPrices inside the interval\n96.4%\n92.5%\n\n\nWidth (NT$10,000 per ping)\n35.02\n24.49\n\n\nInterval score (lower is better)\n53.34\n40.84\n\n\n\nThe original split stood out. Only one of the 100 new splits gave a lower regression RMSE. Regression covered every sale in just 19 of the splits.\nThe forest had a smaller mean width on all 100 splits, averaging a 30% reduction. It covered fewer prices than regression on 77. So the narrower ranges held up, while the forest’s original 96% coverage looked optimistic.\n\n\nWhy did I score the size of a miss as well as count misses?\n\nA price just above the upper limit and one far above it both count as a single miss. I wanted to distinguish those cases without rewarding a model for giving an unnecessarily wide range.\nFor a central 95% interval, I used the width plus 40 times the distance outside the interval. The factor of 40 comes from dividing 2 by the 5% left in the two tails. A covered price adds no penalty.\nmiss &lt;- pmax(lower - y, y - upper, 0)\nwidth &lt;- upper - lower\nmean(width + 40 * miss)\nFor example, a miss of NT$6,000 adds NT$240,000 per ping to that sale’s score. The score uses the price scale to compare forecasts. It does not estimate financial loss. I averaged the scores over the 50 homes in each split. The forest scored better on 97 of 100 splits.\nI fixed the forest seed and drew all 100 test sets before fitting the models. A sale can appear in several test sets, so the runs overlap. They describe sensitivity to the split within this one dataset."
+  },
+  {
+    "objectID": "projects/housing.html#which-range-would-i-use",
+    "href": "projects/housing.html#which-range-would-i-use",
+    "title": "How uncertain are housing price predictions?",
+    "section": "Which range would I use?",
+    "text": "Which range would I use?\nI’d keep the forest as a candidate because its ranges were consistently narrower. Before relying on 95% coverage, I’d set aside a calibration sample to adjust the limits and then test both methods on later transactions. Shuffling sales from 2012–2013 can’t tell me how either model handles a changing market."
+  },
+  {
+    "objectID": "projects/housing.html#reproduce-the-comparison",
+    "href": "projects/housing.html#reproduce-the-comparison",
+    "title": "How uncertain are housing price predictions?",
+    "section": "Reproduce the comparison",
+    "text": "Reproduce the comparison\nUse the original Real estate valuation data set.xlsx workbook from I-Cheng Yeh’s UCI dataset, keeping the rows in their original order.\nDownload R script · 100 split results (CSV)"
+  },
+  {
+    "objectID": "projects/cookies.html",
+    "href": "projects/cookies.html",
+    "title": "Does brown sugar make a cookie spread more?",
+    "section": "",
+    "text": "EXPERIMENTAL DESIGN · WITH LONG TRAN\n\n\nFor our all-purpose flour cookies, yes. For the whole wheat cookies, I’d need to know one more thing. Did you use butter or oil?"
+  },
+  {
+    "objectID": "projects/cookies.html#eight-recipes-three-rounds",
+    "href": "projects/cookies.html#eight-recipes-three-rounds",
+    "title": "Does brown sugar make a cookie spread more?",
+    "section": "Eight recipes, three rounds",
+    "text": "Eight recipes, three rounds\nLong Tran and I had enough ingredients for 24 cookies. We wanted to know which combination would spread the most. We chose two flours, two fats and two sugars, then baked each of the eight possible recipes once per round.\nWe randomized the baking order and positions on the tray to reduce the impact of uneven heating. We used the same scoop, temperature and baking time, waited 15 minutes for the cookies to cool, then measured each diameter with a ruler.\n\nThe recorded values range from 4.0 to 5.8. I assume centimeters based on the size of the cookies. The original slides labeled them in millimeters."
+  },
+  {
+    "objectID": "projects/cookies.html#what-the-average-hides",
+    "href": "projects/cookies.html#what-the-average-hides",
+    "title": "Does brown sugar make a cookie spread more?",
+    "section": "What the average hides",
+    "text": "What the average hides\nAcross all recipes, switching to brown sugar added 0.33 cm to the average diameter. When I separated the flours, the change was +0.85 cm for all-purpose flour and −0.18 cm for whole wheat. The difference between those two changes, 1.03 cm, measures how much the sugar effect varied with the flour.\n\n\nHow consistent was the flour–sugar interaction?\n\nI calculated the difference in sugar effects separately in each baking round. The three results were 1.25, 0.85 and 1.00 cm. They all pointed in the same direction.\nI also fitted a model with a separate baseline for each round. The full factorial term includes the three main effects, all three two-way interactions and the three-way interaction.\nd$Rep &lt;- factor(d$Rep)\nfit &lt;- lm(Diameter ~ Rep + Flour * Fat * Sugar, data = d)\n4 * coef(fit)[\"Flour:Sugar\"]\n4 * confint(fit, \"Flour:Sugar\")\nSwitching from −1 to +1 spans two coded units for each ingredient. Comparing sugar differences across flours therefore multiplies the interaction coefficient by four. Averaging across the two fats cancels the three-way term.\nThe model-based 95% confidence interval for the contrast was 0.68 to 1.39 cm, with 14 residual degrees of freedom. That interval assumes independent, normally distributed errors with similar variance across recipes. With three rounds in one kitchen, I’d treat it as a guide for another experiment."
+  },
+  {
+    "objectID": "projects/cookies.html#try-the-sugar-swap",
+    "href": "projects/cookies.html#try-the-sugar-swap",
+    "title": "Does brown sugar make a cookie spread more?",
+    "section": "Try the sugar swap",
+    "text": "Try the sugar swap\nMy original presentation focused on flour and sugar. When I revisited the experiment, I looked at all eight recipes. Choose a flour and fat below to compare the three cookies made with each sugar.\n\n  \n    Compare two sugars\n    \n      Flour\n        \n          Whole wheat\n          All-purpose\n        \n      \n      Fat\n        \n          Butter\n          Oil\n        \n      \n    \n    \n      \n        Granulated sugar\n        \n        \n      \n      \n        Brown sugar\n        \n        \n      \n    \n    \n    Each column shows the mean diameter and the three measurements in baking order by round. All values use the same assumed unit of centimeters.\n  \n\n\nWith whole wheat and butter, switching to brown sugar reduced mean diameter by 0.70 cm. With whole wheat and oil, it increased mean diameter by 0.33 cm. Combining those recipes into one whole wheat average hid the reversal.\nFor a wider cookie, I’d start with all-purpose flour and brown sugar. The butter version averaged 5.67 cm and the oil version 5.53 cm. With only three observations per recipe, I wouldn’t choose a fat based on that small difference alone.\n\n\nCould we have learned the same thing with twelve cookies?\n\nSuppose we only had room for four recipes per round. I kept the half of the design where the three ingredient codes multiplied to +1.\nhalf &lt;- subset(d, Flour * Fat * Sugar == 1)\nall(half$Sugar == half$Flour * half$Fat)\nThe equality holds for all twelve cookies. In this design the sugar column and the flour–fat interaction column are identical. The data cannot separate their contributions. The same issue links fat to the flour–sugar interaction, which turned out to be one of the most useful comparisons in the full experiment.\n\nIf I baked another batch, I’d weigh each scoop of dough and repeat the whole wheat recipes on different days. That would help me see whether the reversal persists across fresh batches."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Hi, I’m Trang.",
+    "section": "",
+    "text": "STATISTICS PH.D. STUDENT · FLORIDA STATE UNIVERSITY\n\n\nI’m a first-year Ph.D. student working with Dr. Jonathan Stewart on statistical network analysis. I’m curious about what we can learn when one person’s outcome depends on the people around them.\nBefore FSU, I studied mathematics and statistics at Kenyon College, searched for error-correcting codes, and spent a summer analyzing payments at Bank of America.\n\nI’m looking for a Summer 2027 internship in statistical research, data science, or quantitative research.\n\n\nExplore my projects Download CV ↓\n\n\nGoogle Scholar · GitHub · LinkedIn · Email\n\n\n\n\n\n\nTrang Nguyen · Tallahassee, Florida"
+  },
+  {
+    "objectID": "index.html#selected-work",
+    "href": "index.html#selected-work",
+    "title": "Hi, I’m Trang.",
+    "section": "Selected work",
+    "text": "Selected work\nAll six projects and R scripts →"
+  },
+  {
+    "objectID": "index.html#beyond-statistics",
+    "href": "index.html#beyond-statistics",
+    "title": "Hi, I’m Trang.",
+    "section": "Beyond statistics",
+    "text": "Beyond statistics\nI foster dogs, love to bake, and spend as much time as I can with friends. Once, a classmate and I turned a question about brown sugar into a 24-cookie experiment.\nMeet a foster dog and see what’s baking →"
+  },
+  {
+    "objectID": "cv.html",
+    "href": "cv.html",
+    "title": "Trang Nguyen",
+    "section": "",
+    "text": "CURRICULUM VITAE\n\n\nPh.D. student in Statistics · Florida State University\n\nDownload one-page CV (PDF) ↓ View PDF\n\nGoogle Scholar · GitHub · LinkedIn · Email"
+  },
+  {
+    "objectID": "cv.html#education",
+    "href": "cv.html#education",
+    "title": "Trang Nguyen",
+    "section": "Education",
+    "text": "Education\nFlorida State University · Tallahassee, FL\nPh.D. in Statistics · 2026–present\nGraduate GPA 4.0/4.0 · Applied Regression, Distribution Theory, Limit Theory\nKenyon College · Gambier, OH\nB.A. in Mathematics and Statistics, May 2026\nScientific Computing Concentration · Chinese Minor"
+  },
+  {
+    "objectID": "cv.html#applied-data-science-experience",
+    "href": "cv.html#applied-data-science-experience",
+    "title": "Trang Nguyen",
+    "section": "Applied data science experience",
+    "text": "Applied data science experience\nBank of America · Analyst intern · Summer 2025\nI worked on the CashPro Data Innovation team in Charlotte. Across 10+ projects I used Python and Oracle SQL to analyze payments, built Tableau dashboards, and checked trends with business partners. My review of 5,000+ client chats and analysis of ACH transaction risk informed 11 product recommendations.\nKenyon College · Data analyst associate · 2024–2025\nI queried course evaluations in SQL, used regression and hypothesis testing in R, and shared the results with faculty planning changes to their courses.\nExperience, teaching and tutoring →"
+  },
+  {
+    "objectID": "cv.html#research-and-publications",
+    "href": "cv.html#research-and-publications",
+    "title": "Trang Nguyen",
+    "section": "Research and publications",
+    "text": "Research and publications\nFlorida State University · Graduate researcher · 2026–present\nI study statistical network analysis and exponential random graph models with Dr. Jonathan Stewart.\nKenyon College · Mathematics research scholar · 2024\nI ran randomized searches for quantum error-correcting codes in Magma and wrote Python tools to compare candidates with published results. I also worked on a senior capstone in computational number theory in 2025.\nTwo published papers and one accepted manuscript →"
+  },
+  {
+    "objectID": "cv.html#selected-modeling-projects",
+    "href": "cv.html#selected-modeling-projects",
+    "title": "Trang Nguyen",
+    "section": "Selected modeling projects",
+    "text": "Selected modeling projects\n\nNetwork simulation · 900 simulated datasets and a comparison of two treatment measures\nHousing prices · Prediction intervals from regression and quantile random forests across 100 additional test splits\nHospital data · Regression diagnostics, Bayesian inference and sensitivity to individual observations"
+  },
+  {
+    "objectID": "cv.html#methods-and-tools",
+    "href": "cv.html#methods-and-tools",
+    "title": "Trang Nguyen",
+    "section": "Methods and tools",
+    "text": "Methods and tools\nStatistics · Network models, generalized linear models, Bayesian inference, experimental design, simulation, and statistical learning\nProgramming · R, Python, SQL, C++, Magma, MATLAB, Maple, and Stata\nAnalysis and communication · Tableau, Power BI, Excel, GitHub, LaTeX, and high-performance computing"
+  },
+  {
+    "objectID": "cv.html#selected-honors",
+    "href": "cv.html#selected-honors",
+    "title": "Trang Nguyen",
+    "section": "Selected honors",
+    "text": "Selected honors\n\nSenior Capstone Distinction, Kenyon College (2025)\nSigma Xi, The Scientific Research Honor Society (2025)\nFirst Place, Four Colleges Mathematics Contest (2024)\nPi Mu Epsilon, National Mathematics Honor Society (2024)\nSummer Mathematics Research Scholar Award, Kenyon College (2024)"
+  },
+  {
+    "objectID": "cv.html#contact",
+    "href": "cv.html#contact",
+    "title": "Trang Nguyen",
+    "section": "Contact",
+    "text": "Contact\nI am seeking Summer 2027 opportunities in statistical research, data science, quantitative research, and related areas.\nGet in touch"
+  },
+  {
+    "objectID": "beyond.html",
+    "href": "beyond.html",
+    "title": "Dogs, baking, and time with friends",
+    "section": "",
+    "text": "BEYOND STATISTICS\n\n\nTwo places I like to be after a long day of research are in the kitchen and on the couch with a dog."
+  },
+  {
+    "objectID": "beyond.html#room-on-the-couch",
+    "href": "beyond.html#room-on-the-couch",
+    "title": "Dogs, baking, and time with friends",
+    "section": "Room on the couch",
+    "text": "Room on the couch\nI foster dogs. Sometimes that means sharing a little more of the couch than I had in mind.\n\nHow long do animals stay in a shelter?"
+  },
+  {
+    "objectID": "beyond.html#baking",
+    "href": "beyond.html#baking",
+    "title": "Dogs, baking, and time with friends",
+    "section": "From my kitchen",
+    "text": "From my kitchen\nI like the little details of baking, from piping even rows on a tray to finding a spot for the last piece of mango.\n\nWhat I learned from baking 24 cookies →"
+  },
+  {
+    "objectID": "experience.html",
+    "href": "experience.html",
+    "title": "Industry, research, and teaching",
+    "section": "",
+    "text": "EXPERIENCE\n\n\nWhat does this number actually measure? I ask that question when I write a query, check a statistical model, or help a student interpret a result."
+  },
+  {
+    "objectID": "experience.html#bank-of-america",
+    "href": "experience.html#bank-of-america",
+    "title": "Industry, research, and teaching",
+    "section": "Analyst intern · Bank of America",
+    "text": "Analyst intern · Bank of America\nCashPro Data Innovation · Global Payments Solutions\nI used Python and Oracle SQL across at least ten projects on the CashPro team. My work ranged from understanding client questions to explaining patterns in electronic payments.\n\nWhat clients kept asking\nI grouped recurring questions from 5,000+ client chat transcripts by topic. I combined those patterns with an analysis of transaction risk to develop 11 recommendations for the product team.\n\n\nBuilding a dashboard the team could use\nI met with the administration team to understand what they wanted to track. Translating their questions into SQL meant deciding how to join records across sources and checking which filters matched each business definition. I explored the results in Excel pivot tables, built views in Tableau, and refined the visuals after walking the team through an early version.\n\n\nFollowing a question about payments\nAs the dashboard work wound down, I asked for another project. I wanted to understand how the number of electronic payments and their total value could move in different directions. I broke down Automated Clearing House (ACH) payments by payment type, company type, and industry, then spoke with treasury colleagues about how clients used the service. I presented the analysis to the team and documented my work for the handoff."
+  },
+  {
+    "objectID": "experience.html#graduate-researcher-florida-state-university",
+    "href": "experience.html#graduate-researcher-florida-state-university",
+    "title": "Industry, research, and teaching",
+    "section": "Graduate researcher · Florida State University",
+    "text": "Graduate researcher · Florida State University\nI work with Dr. Jonathan Stewart on statistical network analysis. I’m interested in how dependence between relationships shapes a network, and how to tell whether a fitted model reproduces the patterns we observe.\nResearch interests and publications →"
+  },
+  {
+    "objectID": "experience.html#graduate-teaching-assistant-florida-state-university",
+    "href": "experience.html#graduate-teaching-assistant-florida-state-university",
+    "title": "Industry, research, and teaching",
+    "section": "Graduate teaching assistant · Florida State University",
+    "text": "Graduate teaching assistant · Florida State University\nI lead review sessions and hold office hours for Fundamental Business Statistics. I help students work through quantitative problems and explain what their answers mean in the context of a business decision."
+  },
+  {
+    "objectID": "experience.html#data-analyst-associate-kenyon-college",
+    "href": "experience.html#data-analyst-associate-kenyon-college",
+    "title": "Industry, research, and teaching",
+    "section": "Data analyst associate · Kenyon College",
+    "text": "Data analyst associate · Kenyon College\nAt the Office for Community Partnerships, I queried course evaluations in SQL and used regression and hypothesis tests in R to examine student feedback. I paired those results with charts of attendance and performance to help faculty decide where to revise course content."
+  },
+  {
+    "objectID": "experience.html#mathematics-research-scholar-kenyon-college",
+    "href": "experience.html#mathematics-research-scholar-kenyon-college",
+    "title": "Industry, research, and teaching",
+    "section": "Mathematics research scholar · Kenyon College",
+    "text": "Mathematics research scholar · Kenyon College\nWorking with Prof. Nuh Aydin, I ran randomized searches in Magma on a high-performance computing cluster and wrote Python scripts to check the resulting error-correcting codes against published benchmarks. I also built a tool that collected metadata on at least 100,000 quantum codes for a shared research database.\nComputational research and publications →"
+  },
+  {
+    "objectID": "experience.html#lead-tutor-and-grader-kenyon-college",
+    "href": "experience.html#lead-tutor-and-grader-kenyon-college",
+    "title": "Industry, research, and teaching",
+    "section": "Lead tutor and grader · Kenyon College",
+    "text": "Lead tutor and grader · Kenyon College\nAt the Math and Science Skill Center, I led weekly reviews and tutored students in Calculus I–III and introductory programming. I wrote practice problems connecting mathematical ideas to algorithms. As a grader for Calculus III and Elements of Statistics, I shared recurring misconceptions with instructors so they could revisit them in class."
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Statistics in practice",
+    "section": "",
+    "text": "PROJECTS\n\n\nSix questions I’ve worked on in R. You can try the network model, compare cookie recipes, or open the technical notes in any study to see how I checked the results."
+  },
+  {
+    "objectID": "projects.html#when-neighbors-outcomes-are-connected",
+    "href": "projects.html#when-neighbors-outcomes-are-connected",
+    "title": "Statistics in practice",
+    "section": "When neighbors’ outcomes are connected",
+    "text": "When neighbors’ outcomes are connected\nI set a treatment coefficient of 1.00 in a simulation. The gap between groups reached 1.45. I used the network itself to predict why."
+  },
+  {
+    "objectID": "projects.html#how-uncertain-is-a-home-price-prediction",
+    "href": "projects.html#how-uncertain-is-a-home-price-prediction",
+    "title": "Statistics in practice",
+    "section": "How uncertain is a home price prediction?",
+    "text": "How uncertain is a home price prediction?\nI repeated our 50-sale test on 100 new splits. The forest produced narrower intervals every time, but it covered only 92.5% of prices on average against a 95% target."
+  },
+  {
+    "objectID": "projects.html#one-hospital-or-the-average-of-many",
+    "href": "projects.html#one-hospital-or-the-average-of-many",
+    "title": "Statistics in practice",
+    "section": "One hospital or the average of many?",
+    "text": "One hospital or the average of many?\nPredicting one hospital’s risk gave me an interval ten times as wide as estimating a group average. I refitted the model 113 times to see which hospitals mattered most."
+  },
+  {
+    "objectID": "projects.html#how-much-did-life-expectancy-change",
+    "href": "projects.html#how-much-did-life-expectancy-change",
+    "title": "Statistics in practice",
+    "section": "How much did life expectancy change?",
+    "text": "How much did life expectancy change?\nSubtracting two medians gave me 2.9 years. Pairing each country’s observations first gave me 3.7. I checked whether missing data explained the gap."
+  },
+  {
+    "objectID": "projects.html#how-long-was-the-dog-actually-there",
+    "href": "projects.html#how-long-was-the-dog-actually-there",
+    "title": "Statistics in practice",
+    "section": "How long was the dog actually there?",
+    "text": "How long was the dog actually there?\nI found 6,868 cases where the outcome preceded intake. After checking the records, I asked why just 11% of the dog stays accounted for 64% of the recorded days."
+  },
+  {
+    "objectID": "projects.html#does-brown-sugar-make-a-cookie-spread-more",
+    "href": "projects.html#does-brown-sugar-make-a-cookie-spread-more",
+    "title": "Statistics in practice",
+    "section": "Does brown sugar make a cookie spread more?",
+    "text": "Does brown sugar make a cookie spread more?\nLong Tran and I baked 24 cookies. Try switching between butter and oil to see how a single average can hide two opposite results."
+  },
+  {
+    "objectID": "projects.html#more-from-mathematics",
+    "href": "projects.html#more-from-mathematics",
+    "title": "Statistics in practice",
+    "section": "More from mathematics",
+    "text": "More from mathematics\nRoute choice and traffic. In a calculus project with Long Tran, I used Lagrange multipliers to find the route split that minimized average travel time on a three-route network. In our example, the best coordinated split averaged 51.69 time units per trip. When each driver chose a fastest route for themselves at equilibrium, the average was 52.\nMy research at Kenyon also included a continued-fraction algorithm for Pell’s equation and computational searches for error-correcting codes."
+  },
+  {
+    "objectID": "projects/hospital.html",
+    "href": "projects/hospital.html",
+    "title": "What does a 4.43% prediction tell us?",
+    "section": "",
+    "text": "STATISTICAL INFERENCE · GROUP COURSEWORK · 2025–2026\n\n\nOur model gave the same estimate for the average of many similar hospitals and for one new hospital. The 95% interval for the single hospital was more than ten times as wide."
+  },
+  {
+    "objectID": "projects/hospital.html#one-hospital-or-a-group",
+    "href": "projects/hospital.html#one-hospital-or-a-group",
+    "title": "What does a 4.43% prediction tell us?",
+    "section": "One hospital or a group?",
+    "text": "One hospital or a group?\nIn a regression project with Ha Vu and Long Tran, I worked with historical data from 113 U.S. hospitals in the Study on the Efficacy of Nosocomial Infection Control (SENIC). Each row represents a hospital and its estimated infection risk.\nWe picked a hypothetical hospital with an average stay of 10 days, a routine culturing ratio of 16, a chest X-ray ratio of 82, and 43% of the listed facilities and services. I used these four predictors in our final linear model to answer two questions.\nWhat is the mean risk across hospitals with this profile? The fitted mean was 4.43%, with a 95% confidence interval of 4.25% to 4.61%.\nWhat risk might we observe at one new hospital with this profile? The 95% prediction interval stretched from 2.54% to 6.32%. Hospitals with the same four measurements still vary in ways the model cannot explain.\n\n\n\nWhere does the extra uncertainty come from?\n\nThe standard error of the fitted mean was 0.091 percentage points. For a single hospital, I also had to account for the typical variation around the regression line, a residual standard deviation of 0.950 percentage points.\nThe variances add. Taking the square root of 0.091² + 0.950² gives a prediction standard error of about 0.954 percentage points. Both intervals use the same t multiplier because the model has 108 residual degrees of freedom.\nI calculated both intervals from the design matrix and checked the endpoints against R’s built-in calculations.\nprofile &lt;- data.frame(LOS = 10, CULT = 16, XRAY = 82, FACS = 43)\npredict(reg, profile, interval = \"confidence\")\npredict(reg, profile, interval = \"prediction\")\nThese intervals assume a linear mean and independent, normally distributed errors with constant variance. Our residual plot showed slight curvature. I’d check that assumption with a nonlinear fit before applying this model to a new sample."
+  },
+  {
+    "objectID": "projects/hospital.html#could-one-hospital-change-the-answer",
+    "href": "projects/hospital.html#could-one-hospital-change-the-answer",
+    "title": "What does a 4.43% prediction tell us?",
+    "section": "Could one hospital change the answer?",
+    "text": "Could one hospital change the answer?\nWhen I revisited the project, I noticed that our hypothetical hospital was close to the middle of the sample on all four predictors. I wondered whether a less common combination would give me an equally stable estimate.\nI chose a second profile using leverage, a measure of how unusual a hospital’s combination of predictors is in the sample. The hospital with the highest leverage had an average stay of 19.56 days. The sample median was 9.42 days.\nI left out one hospital at a time, refitted the model, and estimated the mean risk for both fixed profiles. Across the 113 refits, the fitted mean for the 10-day profile stayed between 4.41% and 4.45%. For the second profile, it ranged from 6.71% to 7.12%.\n\nThe biggest shift for the second profile came from leaving out a different hospital. That’s why I checked the predictions directly. Leverage identified an unusual combination of characteristics. The refits told me which observations actually moved the estimate.\nThese ranges measure sensitivity to the sample. They have no assigned confidence level, and the two profiles differ in all four characteristics. The gap between them cannot isolate an effect of length of stay."
+  },
+  {
+    "objectID": "projects/hospital.html#when-does-the-prior-matter",
+    "href": "projects/hospital.html#when-does-the-prior-matter",
+    "title": "What does a 4.43% prediction tell us?",
+    "section": "When does the prior matter?",
+    "text": "When does the prior matter?\nIn a later project with Khanh Mai and Hoan Nguyen, we asked about the overall mean across hospitals, regardless of their characteristics. A frequentist t interval and a Bayesian credible interval both ran from about 4.1% to 4.6%. I checked our original approximation, which treated the sample standard deviation as known. Accounting for uncertainty in the variance under a different prior moved each endpoint by less than 0.01 percentage points.\nA second question gave me a clearer way to see the prior at work. 17 of 113 hospitals were affiliated with a medical school. Our prior put the mean proportion at 25%. After seeing the data, the posterior mean was 16.5%, close to the observed 15.0%.\n\n\nWhat if we were more confident in the same 25% prior mean?\n\nI modeled affiliation as a yes-or-no outcome. Starting with a Beta(5, 15) prior, I added the 17 affiliated hospitals to the first parameter and the remaining 96 to the second. The resulting Beta(22, 111) posterior has mean 22 / 133, or 16.5%.\nFor a follow-up check, I kept the prior mean fixed and changed how tightly the prior concentrated around it. The weight on the prior mean equals the sum of its two parameters divided by that sum plus 113.\n\n\n\nPrior\nWeight on prior mean\nPosterior mean\n\n\n\n\nBeta(1, 3)\n3.4%\n15.4%\n\n\nBeta(5, 15)\n15.0%\n16.5%\n\n\nBeta(20, 60)\n41.5%\n19.2%\n\n\n\nThe strongest prior pulled the estimate nearly four percentage points above the weakest one. I’d want evidence from comparable hospitals before giving an initial guess that much weight.\n\nThe hospitals were surveyed in 1975–1976. These observational data describe historical hospital-level patterns and cannot establish what caused infections or predict an individual patient’s risk today."
+  },
+  {
+    "objectID": "projects/life-expectancy.html",
+    "href": "projects/life-expectancy.html",
+    "title": "How much did life expectancy change?",
+    "section": "",
+    "text": "LONGITUDINAL DATA · INDIVIDUAL COURSEWORK\n\n\nI got two answers from the same 183 countries over the same 15 years. The cross-country median rose by 2.9 years. The median gain within countries was 3.7 years. The difference came from the order of two calculations."
+  },
+  {
+    "objectID": "projects/life-expectancy.html#who-sits-in-the-middle",
+    "href": "projects/life-expectancy.html#who-sits-in-the-middle",
+    "title": "How much did life expectancy change?",
+    "section": "Who sits in the middle?",
+    "text": "Who sits in the middle?\nIn my original course project, I used regression to examine how life expectancy varied with health and economic indicators. When I revisited the workbook, I wanted to answer a simpler question. How much did a typical country gain between 2000 and 2015?\nI kept countries with an estimate in all 16 years. With 183 countries, the median is the 92nd value after sorting. Sorting each year separately gave me 71.0 years in 2000 and 73.9 years in 2015. Subtracting those values measures how far the middle of the distribution moved.\nThe catch is that the country in the middle can change. In the workbook, Honduras, Latvia and Mauritius all tied at 71.0 in 2000. By 2015 all three were at 74.6. The Dominican Republic sat at the new median of 73.9. The 2.9-year difference compares two positions in a ranking.\n\n\nHow do I follow the same countries over time?\n\nThe workbook had 2,938 rows for 193 countries. Ten rows lacked a life expectancy value. The remaining 2,928 rows contained one observation per country and year across the entire period.\nI trimmed names, checked the country–year keys for duplicates and paired observations by name. Sorting by life expectancy would have paired countries with similar ranks, even when they were different countries.\nfirst &lt;- subset(panel, Year == 2000, select = c(Country, Life.expectancy))\nlast  &lt;- subset(panel, Year == 2015, select = c(Country, Life.expectancy))\npaired &lt;- merge(first, last, by = \"Country\", suffixes = c(\"_start\", \"_end\"))\nstopifnot(nrow(paired) == 183, !anyDuplicated(paired$Country))\ngain &lt;- with(paired, Life.expectancy_end - Life.expectancy_start)\nmedian(gain)"
+  },
+  {
+    "objectID": "projects/life-expectancy.html#what-did-a-typical-country-gain",
+    "href": "projects/life-expectancy.html#what-did-a-typical-country-gain",
+    "title": "How much did life expectancy change?",
+    "section": "What did a typical country gain?",
+    "text": "What did a typical country gain?\nThis time I calculated each country’s change first and sorted the 183 changes. The middle gain was 3.7 years. Half of the changes lay between 2.6 and 6.2 years. Life expectancy rose in 172 countries, fell in nine and held steady in two.\n\nFor a report about a typical country’s experience, I’d use the paired result. For a comparison of the cross-country distributions in two years, I’d show both annual medians."
+  },
+  {
+    "objectID": "projects/life-expectancy.html#do-the-two-measures-always-move-together",
+    "href": "projects/life-expectancy.html#do-the-two-measures-always-move-together",
+    "title": "How much did life expectancy change?",
+    "section": "Do the two measures always move together?",
+    "text": "Do the two measures always move together?\nI repeated both calculations for every year, keeping 2000 as the baseline. Between 2011 and 2012 the annual median fell from 73.3 to 73.2. Over the same two snapshots, the median gain since 2000 rose from 3.0 to 3.1.\n\nThe widest gap came in 2013, when the two measures differed by 1.2 years. I kept the same group of countries in both calculations, so countries entering or dropping out of the sample cannot explain the gap.\n\n\nHow sensitive are the results to missing data and large jumps?\n\nI tried two separate checks. First I required complete data on adult mortality, schooling, GDP and income, the variables used in the regression. Then, starting again from all 183 countries, I flagged any country with a one-year change of more than five years in either direction.\n\n\n\nSample\nCountries\nShift in medians\nMedian gain\n\n\n\n\nAll years observed\n183\n2.90\n3.70\n\n\nComplete predictors\n171\n3.00\n3.70\n\n\nNo jumps over five years\n104\n3.15\n3.60\n\n\n\nChanges are in years. Each restriction is applied separately.\nThe second screen flagged 115 annual changes across 79 countries. A large jump could reflect an actual event or a problem with the extract. The five-year cutoff is a diagnostic choice. It drops every country with a net decline, so I would be wary of presenting those 104 countries as representative.\n\nEach country gets one vote here. Estimating the experience of a typical person would require population data and a different calculation. These descriptive comparisons also leave open why life expectancy changed."
+  },
+  {
+    "objectID": "projects/shelter.html",
+    "href": "projects/shelter.html",
+    "title": "How long was the dog actually there?",
+    "section": "",
+    "text": "DATA VALIDATION · COURSEWORK REVISITED\n\n\nI got a median of 11 days the first time I analyzed these shelter records. After checking the dates and matching rules, I found a much shorter typical stay. Then I asked which dogs accounted for the most days in care."
+  },
+  {
+    "objectID": "projects/shelter.html#a-stay-that-runs-backwards",
+    "href": "projects/shelter.html#a-stay-that-runs-backwards",
+    "title": "How long was the dog actually there?",
+    "section": "A stay that runs backwards",
+    "text": "A stay that runs backwards\nAs someone who fosters dogs, I wanted to know how long animals stay at a shelter before their next move. In my original coursework, I used a column called Days to exclude stays of one day or less. I also left out livestock.\nWhen I revisited the Austin shelter data, I subtracted the intake timestamp from the outcome timestamp for each of the 76,977 rows. The Days column held the absolute value of the signed day count. A difference of −12 days looked exactly like a 12-day stay. In the original filtered sample, 6,868 outcomes preceded intake."
+  },
+  {
+    "objectID": "projects/shelter.html#two-visits-can-look-like-four",
+    "href": "projects/shelter.html#two-visits-can-look-like-four",
+    "title": "How long was the dog actually there?",
+    "section": "Two visits can look like four",
+    "text": "Two visits can look like four\nThe file contained 57,215 animal IDs. For 3,636 of them I found two distinct intake times, two distinct outcome times, and all four possible combinations.\nConsider a dog that arrived on April 1 and left on April 4, then came back on April 10 and left on April 12. Here’s what happens if I match the dates using only the dog’s ID.\n\n\n\nIntake\nOutcome on April 4\nOutcome on April 12\n\n\n\n\nApril 1\n3 days\n11 days\n\n\nApril 10\n−6 days\n2 days\n\n\n\nIllustrative dates, with all events at the same time of day. The actual visits lasted three days and two days.\nRemoving the negative value still leaves an 11-day stay that never happened. This pattern is consistent with matching every intake to every outcome for the same animal. I couldn’t verify how the original file was assembled, so I tested a stricter rule.\n\n\nHow did I check for mismatched visits in R?\n\nI counted distinct intake times, distinct outcome times and distinct time pairs for each ID. For 4,589 of the 4,602 repeated IDs, the number of rows equaled the product of the first two counts, and each pair occurred exactly once.\nFor the strict sample, I counted records before filtering dates. Otherwise a repeated ID could appear to be unique just because a row failed the date check.\nonce &lt;- !duplicated(id) & !duplicated(id, fromLast = TRUE)\ndays &lt;- floor(as.numeric(difftime(ended, started, units = \"days\")))\neligible &lt;- once & type != \"Livestock\" & days &gt; 1\nstopifnot(!anyDuplicated(id[eligible]))\nThe timestamps in the extract have no explicit time zones. I read both as clock times on the same fixed scale and checked that the signed whole-day differences matched the supplied signed column."
+  },
+  {
+    "objectID": "projects/shelter.html#how-much-did-the-rules-matter",
+    "href": "projects/shelter.html#how-much-did-the-rules-matter",
+    "title": "How long was the dog actually there?",
+    "section": "How much did the rules matter?",
+    "text": "How much did the rules matter?\n\n\n\nRecords included\nRows\nDogs\nCats\n\n\n\n\nOriginal filter on Days\n57,254\n11\n15\n\n\nChecked dates\n50,386\n9\n14\n\n\nChecked dates and one row per ID\n35,890\n6\n13\n\n\nSame single-record rule, including short stays\n52,449\n5\n5\n\n\n\nDog and cat columns give median whole days. The first three rows require at least two recorded days. The last includes stays of zero and one whole day.\n\nThe biggest surprise was the cats. Including short stays added 7,477 cats and 6,047 dogs to the single-record sample. The seven-day gap between their medians disappeared. A comparison that seemed to be about animal type depended heavily on which visits I counted."
+  },
+  {
+    "objectID": "projects/shelter.html#what-the-median-misses",
+    "href": "projects/shelter.html#what-the-median-misses",
+    "title": "How long was the dog actually there?",
+    "section": "What the median misses",
+    "text": "What the median misses\nAmong 27,309 dogs with one record and a nonnegative duration, 3,004 stayed at least 30 whole days. They represented 11.0% of stays and 64.2% of recorded whole days. The typical visit and the demand for space tell different stories.\n\n\n\nCould a few unusually long stays explain the result?\n\nI summed the 253,021 days from stays of 30 days or more and divided by 394,254 whole days across all included dogs. Removing the 52 stays longer than a year brought the long-stay share down to 61.7%. Excluding stays over 180 days brought it to 56.0%. The exact share is sensitive to the longest visits, but the longer stays still accounted for over half the recorded days in both checks.\nA same-day stay contributes one visit and zero whole days. A record lasting 47 hours contributes one whole day. These totals leave out partial days and cannot measure actual kennel occupancy.\n\nFor a staffing study, I’d ask for a visit identifier and a daily census. Those would help me include repeat visits, tell which animals were still in care at the end of the study, and measure how many spaces were needed on the same day."
+  }
+]

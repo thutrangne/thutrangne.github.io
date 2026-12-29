@@ -1,0 +1,3 @@
+"covered","width","model","coverage","n"
+50,36.4586834048101,"Linear regression",100,50
+48,23.9122,"Quantile random forest",96,50

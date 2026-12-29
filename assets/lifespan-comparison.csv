@@ -1,0 +1,3 @@
+"sample","countries","country_years","start_median","end_median","median_shift","median_paired_change","increases","unchanged","decreases"
+"All years with outcome",183,2928,71,73.9,2.9,3.7,172,2,9
+"All years with outcome and predictors",171,2736,71,74,3,3.7,162,1,8

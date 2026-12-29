@@ -1,0 +1,4 @@
+"rule","rows","ids","dog_median","cat_median"
+"Original absolute durations",57254,40487,11,15
+"Forward records only",50386,40459,9,14
+"Forward and ID appears once",35890,35890,6,13
